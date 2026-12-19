@@ -1,5 +1,5 @@
 """Baut style.css aus quellen/. Aufruf: python3 build.py"""
-import base64, collections, re
+import base64, collections, json, re
 from pathlib import Path
 R = Path(__file__).resolve().parent; Q = R/'quellen'; M = Q/'module'; G = M/'modules'; U = M/'user/zabuza/modules'
 MIME = {'.svg':'image/svg+xml','.png':'image/png','.gif':'image/gif'}
@@ -57,6 +57,18 @@ for (feld, art), w in felder.items():
         raus.append(f'{feld} a::before {{ content: ""; height: 50px; background: {", ".join(x+" no-repeat" for x in w)}; }}\n')
     else:
         raus.append(f'{feld} a::after {{ content: "{" / ".join(x[1:-1] for x in w)}"; }}\n')
+def preise():
+    """Spielerpreise und Hinweise neben Itemnamen. Laengere Namen stehen spaeter und gewinnen."""
+    z = ['\n/* ===== Preise (Welt 7) und Hinweise: Mordino Mordas, freewar.zocker.eu ===== */\n'
+         'td.areadescription b[onmouseover^="tt"]::after { font-size: 11px; font-weight: normal; color: #f0a860; }\n'
+         'td.areadescription b[onmouseover^="tt"]::before { float: right; margin-left: 10px; font-size: 10px; font-weight: normal; line-height: 20px; color: #a3a3a3; }\n']
+    for e in json.loads(lies(Q/'preise_w7.json')):
+        n = e['name'].replace('\\', '\\\\').replace("'", "\\'")
+        s = f"td.areadescription b[onmouseover^='tt(\"{n}" + ('"' if e['genau'] else '') + "']"
+        if 'preis' in e: z.append(f'{s}::after {{ content: " {e["preis"]} (W7)"; }}\n')
+        if 'hinweis' in e: z.append(f'{s}::before {{ content: "{e["hinweis"]}"; }}\n')
+    return ''.join(z)
+raus.append(preise())
 raus.append('\n' + lies(Q/'anpassungen.css'))
 for p in INAKTIV:
     t = re.sub(r'/\*.*?\*/', '', lies(p), flags=re.S).strip()

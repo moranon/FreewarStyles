@@ -25,4 +25,5 @@ Die Module stammen nicht von mir:
 
 - [Zabuzard/FreewarStyles](https://github.com/Zabuzard/FreewarStyles): alles unter `quellen/module/modules` und `quellen/module/user` sowie die SVG-Symbole
 - [pashorizer.github.io](https://pashorizer.github.io): `quellen/module/extern` sowie die PNG- und GIF-Symbole
+- [Style-Generator von freewar.zocker.eu](https://freewar.zocker.eu/style/style_gen/) (Mordino Mordas): Preise für Welt 7 und Item-Hinweise in `quellen/preise_w7.json`
 - Die Live-Bilder im Banner kommen von `freewar.zocker.eu`
