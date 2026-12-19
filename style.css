@@ -4770,8 +4770,7 @@ a[href="main.php?arrive_eval=oben333"] {
 
 /* Items to not sell */
 td.areadescription
-  table
-  b:not(.belowMinRow):is(
+  :is(b, span, font):not(.belowMinRow):is(
     [onmouseover^='tt("Amulett der Erfahrung'],
     [onmouseover^='tt("Amulett der Feuersbrunst'],
     [onmouseover^='tt("Amulett der Frostkälte'],
@@ -4891,8 +4890,7 @@ td.areadescription
 
 /* Items for Player-To-Player trade (Markthalle) */
 td.areadescription
-  table
-  b:not(.belowMinRow):is(
+  :is(b, span, font):not(.belowMinRow):is(
     [onmouseover^='tt("Holz"'],
     [onmouseover^='tt("Kuhkopf'],
     [onmouseover^='tt("Itolos-Pulver'],
@@ -4960,8 +4958,7 @@ td.areadescription
 
 /* Items needed for jobs (Auftragshaus) */
 td.areadescription
-  table
-  b:not(.belowMinRow):is(
+  :is(b, span, font):not(.belowMinRow):is(
     [onmouseover^='tt("Phasenkugel'],
     [onmouseover^='tt("Steak mit Augen'],
     [onmouseover^='tt("strategischer Hinzauber'],
@@ -4997,8 +4994,7 @@ td.areadescription
 
 /* Items needed for personal quests */
 td.areadescription
-  table
-  b:not(.belowMinRow):is(
+  :is(b, span, font):not(.belowMinRow):is(
     [onmouseover^='tt("Eiskristall-Pulver'],
     [onmouseover^='tt("Schneediamant'],
     [onmouseover^='tt("Schneewurmfutter'],

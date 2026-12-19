@@ -37,6 +37,10 @@ raus = ['@charset "UTF-8";\n/* Freewar Dunkel. Module: github.com/Zabuzard/Freew
 felder = collections.defaultdict(list)
 for p in AKTIV:
     t = einbetten(IMP.sub('', lies(p)))
+    if p.name == 'highlight_shop_selling.css':
+        # auch ausserhalb von Tabellen, z. B. im Zentrallager
+        t, anzahl = re.subn(r'td\.areadescription\n  table\n  b:not', 'td.areadescription\n  :is(b, span, font):not', t)
+        assert anzahl == 4, anzahl
     assert t.count('{') == t.count('}'), p
     raus.append(f'\n/* ===== Modul: {p.relative_to(M)} ===== */\n{t}')
     for sel, body in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(r'/\*.*?\*/', '', t, flags=re.S)):
