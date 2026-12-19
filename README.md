@@ -10,6 +10,8 @@ In Freewar unter *Einstellungen / Style ändern* diese Adresse eintragen:
 https://moranon.github.io/FreewarStyles/style.css
 ```
 
+Was die Farben und Symbole bedeuten, steht in [FARBEN.md](FARBEN.md).
+
 ## Bauen
 
 `style.css` wird aus `quellen/` erzeugt. Eigene Änderungen gehören in `quellen/grundstyle.css`,
