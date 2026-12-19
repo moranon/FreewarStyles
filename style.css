@@ -6252,6 +6252,13 @@ font[color="#17A105" i] { color: #5fd06f; }
 p.listitemrow .itemequipped, p.listitemrow .itemequipped b { font-size: 12px; font-weight: bold; color: #f0c674 !important; }
 p.listitemrow:not(#filterrow) { padding-right: 68px; min-height: 16px; white-space: normal; }
 
+/* Lebenspunkte zusaetzlich ganz oben, bleiben beim Scrollen sichtbar */
+#toplpheader, #toplp { position: sticky; top: 0; z-index: 50; }
+#toplp { display: block !important; margin: 0 0 6px !important; padding: 4px 6px !important; text-align: center;
+  background: #242424 !important; border: 1px solid #343434 !important; border-radius: 4px; font-size: 13px; }
+#toplp span, #toplp b { font-size: 13px; }
+#toplp .healthok, #toplp .healthmed, #toplp .healthcritical { font-size: 16px; }
+
 /* ===== Inaktiv, zum Aktivieren Kommentarzeichen entfernen: banner_stocks.css =====
 .framebannerbg table::after {
   content: "";
