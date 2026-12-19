@@ -38,10 +38,16 @@ font[color="#17A105" i] { color: #5fd06f; }
 .frameitembg { margin: 8px 6px; font-family: Arial, Helvetica, sans-serif; overflow-x: auto; }
 .frameitembg table:not([id^="fastspell"]) td { padding-left: 2px; padding-right: 2px; }
 
-/* Scrollleisten auch in Safari dunkel */
+/* Scrollleisten: scrollbar-color nur fuer Browser ohne ::-webkit-scrollbar (Firefox),
+   sonst ignoriert Safari die Regeln darunter */
+@supports not selector(::-webkit-scrollbar) { html { scrollbar-color: #4a4a4a #121212; } }
 ::-webkit-scrollbar { width: 12px; height: 12px; background: #121212; }
 ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: #121212; }
 ::-webkit-scrollbar-thumb { background: #4a4a4a; border: 2px solid #121212; border-radius: 6px; }
 
 /* Helle Trennlinien an Banner und Chatleiste */
 .framebannerbg table, .framechatformbg table { border-color: #343434 !important; }
+
+/* Inventar: angelegte Items lesbar, lange Namen laufen nicht unter die Symbole */
+p.listitemrow .itemequipped, p.listitemrow .itemequipped b { font-size: 12px; font-weight: bold; color: #f0c674 !important; }
+p.listitemrow:not(#filterrow) { padding-right: 68px; min-height: 16px; white-space: normal; }
