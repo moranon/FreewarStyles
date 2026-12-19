@@ -58,3 +58,7 @@ p.listitemrow:not(#filterrow) { padding-right: 68px; min-height: 16px; white-spa
   background: #242424 !important; border: 1px solid #343434 !important; border-radius: 4px; font-size: 13px; }
 #toplp span, #toplp b { font-size: 13px; }
 #toplp .healthok, #toplp .healthmed, #toplp .healthcritical { font-size: 16px; }
+
+/* Profilbilder von fwtools.de: Erfolge (schwarze Schrift) und Graphen mit weissem Hintergrund abdunkeln */
+.framemainbg img[src*="fwtools.de"][src*="achieve"],
+.framemainbg img[src*="fwtools.de"][src*="bg=FFFFFF" i] { filter: invert(0.9) hue-rotate(180deg); }
