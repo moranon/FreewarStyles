@@ -1,0 +1,6 @@
+/* Makes the inventory more compact.
+  In particular by making each item only one instead of two lines, moving the actions into the same line.
+*/
+
+/* For backwards compatibility we have to preserve this file */
+@import url("https://zabuzard.github.io/FreewarStyles/modules/dark/compact_inventory.css");

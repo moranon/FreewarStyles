@@ -1,0 +1,35 @@
+/* ===== Eigene Anpassungen (nach den Modulen) ===== */
+#chat_text { background-color: #121212; color: #dcdcdc; }
+#sagen, #tele, #schreien, #globalchat, #group { background-color: #242424; }
+#sagen { color: #dcdcdc; }
+#schreien { color: #7aa7ff; }
+#globalchat { color: #c09be6; }
+
+/* Symbole im kompakten Inventar sichtbar statt fast unsichtbar */
+p.listitemrow .iteminventorypics,
+p.listitemrow a[href*="action=activate"]::before,
+p.listitemrow a[href*="action=watch"]::before,
+p.listitemrow a[href*="action=manydrop"]::before,
+p.listitemrow a[href*="action=transfer"]::before { opacity: 0.6; }
+
+/* Ruhige Gefahr-Hervorhebung statt Blinken */
+#listrow_lifep .healthcritical, .aggressivenpc { font-weight: bold; color: #ff7b7b; }
+
+/* Beschriftungen auf der Karte dunkel */
+[id^="mapx"] a::after { background: #1b1b1b !important; border-bottom-color: #343434 !important; opacity: 0.85 !important; }
+
+/* Schnellzauber-Kopfzeile einzeilig halten */
+#fastspell td { white-space: nowrap; font-size: 11px; padding: 3px 2px; }
+#fastspell td:last-child { text-align: right; }
+span.fast_spell_set, span.fast_spell_set::after { background-color: #3a3a3a; color: #fff; }
+
+/* Dunkle Namensfarben aus dem Spiel aufhellen */
+font[color="#17A105" i] { color: #5fd06f; }
+/* Set-Auswahl ohne Klammern und Striche, damit sie in 280 px passt */
+#fastspell td:last-child > b { font-size: 0; }
+.fast_spell_set { display: inline-block; font-size: 11px; padding: 1px 4px; margin-left: 2px; border-radius: 3px; }
+
+/* Auftragshinweis dunkler */
+#listrow_char_mission::after { background: #242424; border-color: #343434 #343434 #343434 #7ab7ff; box-shadow: none; margin: 6px 0; }
+#fastspell td:first-child > b, #fastspell td:nth-child(2) > b { font-size: 0; }
+#fastspell td:first-child > b::after { content: "Zauber:"; font-size: 11px; }

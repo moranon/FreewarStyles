@@ -1,0 +1,43 @@
+@import url("https://zabuzard.github.io/FreewarStyles/modules/dark/chat_colors.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/dark/compact_inventory.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/dark/compact_status.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/dark/banner_shop_prices.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/dark/banner_rotating_quests_dungeons.css");
+
+@import url("https://zabuzard.github.io/FreewarStyles/modules/borderless_inventory.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/weapon_durability.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/bigger_fast_spell_menu.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/job_hints.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/readable_tower_effect.css");
+
+@import url("https://zabuzard.github.io/FreewarStyles/modules/map_secure_locations.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/map_teleportation_blue.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/map_teleportation_yellow.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/map_teleportation_portal.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/map_teleportation_ring_sandwind.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/map_teleportation_onlo.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/map_shops.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/map_dungeon_entrances.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/map_mines.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/map_aggressive_npcs.css");
+/*@import url("https://zabuzard.github.io/FreewarStyles/modules/map_job_npcs.css");*/
+@import url("https://zabuzard.github.io/FreewarStyles/modules/map_fisher.css");
+
+/*@import url("https://zabuzard.github.io/FreewarStyles/modules/banner_stocks.css");*/
+@import url("https://zabuzard.github.io/FreewarStyles/modules/clan_distress_right_aligned.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/highlight_danger.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/highlight_ring_activation.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/highlight_job_links.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/deactivate_worldsay.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/settings_help.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/highlight_finstereishöhle_symbols.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/highlight_target_marks.css");
+@import url("https://zabuzard.github.io/FreewarStyles/modules/fastspell_accesskeys.css");
+
+@import url("https://zabuzard.github.io/FreewarStyles/user/zabuza/modules/highlight_shop_selling.css");
+@import url("https://zabuzard.github.io/FreewarStyles/user/zabuza/modules/highlight_some_status.css");
+@import url("https://zabuzard.github.io/FreewarStyles/user/zabuza/modules/highlight_some_fastspells.css");
+@import url("https://zabuzard.github.io/FreewarStyles/user/zabuza/modules/highlight_some_teleportation_destinations.css");
+@import url("https://zabuzard.github.io/FreewarStyles/user/zabuza/modules/fastspell_set_colors.css");
+
+@media (min-device-width: 1500px) { #listrow_char_mission::after { display: none !important; } }

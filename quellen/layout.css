@@ -1,0 +1,76 @@
+
+/* ===== Layout (ein eigener Style ersetzt den Standardstyle komplett) ===== */
+body { margin: 0; font-family: Verdana, Arial, Helvetica, sans-serif; font-size: 12px; line-height: 1.4; }
+/* Quirks-Modus: Tabellen erben Schrift und Farbe sonst nicht */
+table { color: inherit; font-size: inherit; line-height: inherit; border-collapse: collapse; }
+p { margin: 0; padding: 0; }
+a, a:link, a:visited { text-decoration: none; font-weight: bold; }
+a:hover { text-decoration: underline; }
+.small { font-size: 10px; }
+.medium { font-size: 11px; }
+
+.framemainbg { margin: 10px; font-size: 13px; line-height: 1.5; }
+.frameitembg { margin: 8px 10px; overflow-x: hidden; }
+.framemapbg { margin: 3px 10px; }
+.framechattextbg { margin: 6px 8px; }
+.framechattextbg, .framechatformbg, .framemenubg { background: var(--bg) !important; }
+
+/* Hauptfenster */
+table.areadescription { width: 100%; border: 1px solid var(--linie); background: var(--flaeche); }
+td.mainheader { padding: 6px; font-size: 24px; line-height: 1.2; color: #f2f2f2; background: var(--feld); border-bottom: 1px solid var(--linie); }
+td.areadescription { padding: 8px; }
+.imageborder { border: 1px solid var(--linie); margin-right: 10px; }
+p.maincaption { padding: 4px 6px; font-size: 22px; font-weight: bold; color: #f2f2f2; background: var(--feld); }
+p.maincaption2, p.listcaption, p.personlistcaption, p.itemlistcaption {
+  padding: 4px 6px; font-weight: bold; color: #f2f2f2; background: var(--feld); border: 0; border-left: 3px solid var(--akzent); }
+p.maindesc1, p.maindesc2 { padding: 4px 6px; background: var(--flaeche); border: 1px solid var(--linie); }
+p.listusersrow, p.listplaceitemsrow, p.listrow { padding: 2px 6px; }
+p.listmainrow { min-height: 55px; padding: 4px 6px; border-bottom: 1px solid var(--linie); }
+p.listsubcaption { border-bottom: 1px solid var(--linie); }
+.framemainbg textarea { width: 100%; min-height: 200px; box-sizing: border-box; }
+.framemainbg input, .framemainbg select { font-size: 13px; padding: 3px 5px; }
+input[name="ownstyle"] { width: 100%; box-sizing: border-box; }
+.bg1 { background-color: var(--flaeche) !important; }
+.bg2 { background-color: var(--feld) !important; }
+.whitebg, .blackbg, .brownbg, .borderbg, .brightbg, .verybrightbg, .reallybrightbg { background-color: var(--flaeche) !important; }
+.white, .fontcolor { color: var(--text); }
+.tutorial { color: var(--text) !important; background: var(--flaeche) !important; border: 1px solid var(--akzent) !important; }
+
+/* Charakter und Inventar */
+.valueincreased { color: var(--gruen); font-weight: bold; }
+.itemequipped, .itemequipped b { color: var(--gelb) !important; }
+.healthok, .healthmed, .healthcritical { font-weight: bold; }
+.abilitymenu td { padding: 2px 5px; text-align: right; }
+.abilitymenu td.c1 { text-align: left; }
+#fullenergydisp { background: var(--feld) !important; border-color: #4a4a4a !important; box-sizing: border-box; }
+#curenergy { background: #2d5f93 !important; border-color: #2d5f93 !important; box-sizing: border-box; }
+#phasetext { color: #fff; }
+#toplp { background: var(--feld) !important; border-color: #4a4a4a !important; }
+#fastspell { background: var(--feld); }
+#fastspell td, [id^="fastspell"] td { padding: 2px 4px; }
+[id^="fastspell"]:not(#fastspell):hover { background: var(--feld); }
+
+/* Chat */
+.chattext, .chattextscream, .chattextclan, .chattextinfo, .chattextwhisper,
+.chattextgroup, .chattextglobal, .chattextmod, .chattextworldsay { font-size: 13px !important; line-height: 1.45; }
+.chattext { color: var(--text) !important; }
+.chattextscream { color: #7aa7ff !important; }
+.chattextclan { color: #ff8585 !important; }
+.chattextinfo { color: #ffda49 !important; }
+.chattextwhisper { color: #7bd88f !important; }
+.chattextgroup { color: #ffa066 !important; }
+.chattextglobal { color: #c09be6 !important; }
+.chattextmod { color: #ff8be6 !important; }
+.framechattextbg span.chattime { color: var(--text-leise) !important; }
+.chattextitemlink { background: var(--feld) !important; border-color: var(--linie) !important; }
+#tele { color: #ff8585; }
+#group { color: #ffa066; }
+.submitsagen, .submitschreien, .submitclan, .submitgroup, .submitglobalchat, .submitwhisper, .submitworldsay {
+  font-size: 11px; font-weight: bold; padding: 3px 6px; margin: 0 1px; }
+#chat_text { box-sizing: border-box; font-size: 13px; padding: 3px 5px; }
+
+/* Karte und Menü */
+p.positiontext { margin-bottom: 3px; padding: 2px; font-size: 11px; text-align: center; background: var(--feld); border: 1px solid var(--linie); }
+.framemapbg .maptable[data-mapsize="5"] td a { position: relative; display: inline-block; width: 50px; height: 50px; }
+.framemapbg .maptable[data-mapsize="7"] td a { position: relative; display: inline-block; width: 35px !important; height: 35px !important; overflow: hidden; }
+.framemenubg { font-size: 11px; }

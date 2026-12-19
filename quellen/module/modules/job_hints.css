@@ -1,0 +1,277 @@
+/* Shows short descriptions for each Job (Auftragshalle) in the inventory so it is not necessary to read the full description anymore */
+
+/* Common styling */
+#listrow_char_mission::after {
+  display: block;
+  margin: 12px 2px;
+  padding: 5px 7px;
+  background: #464646;
+  border: 1px solid #666;
+  border-left: 4px solid #f99;
+  border-radius: 5px;
+  color: #f5f5f5;
+  font-size: 12px;
+  font-weight: bold;
+  line-height: 1.5;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.45);
+  white-space: pre-line;
+}
+
+/* Single-Part Jobs */
+#listrow_char_mission:has(a[title="15 Spindelschreiter"])::after { content: "Töte 15 Spindelschreiter."; }
+#listrow_char_mission:has(a[title="5000 Tote"])::after { content: "Töte NPCs bis fertig."; }
+#listrow_char_mission:has(a[title="Allgemeine Aufklärung"])::after { content: "(Beeilung!) Gehe zu Ziel-Feld."; }
+#listrow_char_mission:has(a[title="Betrug im Casino"])::after { content: "Spiele im Casino von Ferdolien."; }
+#listrow_char_mission:has(a[title="Brutale Population"])::after { content: "Töte 20 NPCs."; }
+#listrow_char_mission:has(a[title="Chaos in Belron"])::after { content: "Töte mindestens 10 Spindelschreiter in aufsteigender Stärke. Keine Sporenträger!"; }
+#listrow_char_mission:has(a[title="Das Artefakt von Dranar"])::after { content: "Hole Artefakt in Azul (105/127, 2-Felder Umkreis)."; }
+#listrow_char_mission:has(a[title="Das Brotmesser"])::after { content: "Verstärke Brotmesser bei Sutranien - Der Zauberbaum (74/94)."; }
+#listrow_char_mission:has(a[title="Das große Verjagen"])::after { content: "(🕊️ Frieden!) Verjage 5 NPCs."; }
+#listrow_char_mission:has(a[title="Das Herz der Glypras"])::after { content: "Töte Glypras bis Drop: Herz der Glypra."; }
+#listrow_char_mission:has(a[title="Das kaputte Katapult"])::after { content: "(Beeilung!) Nutze rostiger Werkzeugkoffer an Narubia - Katapult (501/57)."; }
+#listrow_char_mission:has(a[title="Das Portal"])::after { content: "Baue Messender in Koloa-Plantage, dann durch Portal in Buran (83/81)."; }
+#listrow_char_mission:has(a[title="Das Schabenproblem"])::after { content: "Töte 5 Geisterschaben (Urdanien - Die Geisterhütte (74/85))."; }
+#listrow_char_mission:has(a[title="Der Alte vom Erzmagierturm"])::after { content: "(Beeilung!) Gehe nach Ruward - Turm der Erzmagier (72/103) und bringe das verlangte Item."; }
+#listrow_char_mission:has(a[title="Der Briefbeschwerer"])::after { content: "Töte NPC bis Drop: Briefbeschwerer."; }
+#listrow_char_mission:has(a[title="Der diebische Blattalisk"])::after { content: "Töte Blattalisk (Lardikia) bis Drop: Schlüssel von Mister Lorper."; }
+#listrow_char_mission:has(a[title="Der dunkle Felsen"])::after { content: "(Extreme Beeilung!) Gehe nach Sutranien - Dunkler Fels (70/89), lege Schafschergerät ab."; }
+#listrow_char_mission:has(a[title="Der Ektofronstachel"])::after { content: "Töte Ektofron bis Drop: Ektofronstachel."; }
+#listrow_char_mission:has(a[title="Der Ex-Mitarbeiter"])::after { content: "Gehe zu Ziel-Feld und verjage Thorom Logrid."; }
+#listrow_char_mission:has(a[title="Der Grabräuber"])::after { content: "Töte Grabräuber in Orewu (110/115, 2-Felder Umkreis)."; }
+#listrow_char_mission:has(a[title="Der Schmierfink"])::after { content: "Töte Schmierfink (Das Denkmal, Ruhmeshalle, Die Kathedrale). Oder Krakelei mit Wasserwerfer säubern."; }
+#listrow_char_mission:has(a[title="Der Schutzauftrag"])::after { content: "(🕊️ Frieden!) Wende Auftragsschutz auf Ziel-NPC an."; }
+#listrow_char_mission:has(a[title="Der verlorene Meterstab"])::after { content: "Finde Meterstab in Ragnur."; }
+#listrow_char_mission:has(a[title="Der verschüttete Eingang"])::after { content: "Nutze Schaufel des HdA auf Anatubien - Vulkangrotte (87/104)."; }
+#listrow_char_mission:has(a[title="Der wahnsinnige Waldschlurch"])::after { content: "Töte wahnsinnigen Waldschlurch."; }
+#listrow_char_mission:has(a[title="Die Auswilderung"])::after { content: "Öffne Katzenkäfig an Oberfläche, beschütze Dunbrakatze für 1 min."; }
+#listrow_char_mission:has(a[title="Die Badehose"])::after { content: "Bringe Badehose nach Belpharia - Die Westinsel (185/140)."; }
+#listrow_char_mission:has(a[title="Die Blutprobe"])::after { content: "Kaufe Blutechse in Blatenien (86/107), hole Ziel-Blutprobe."; }
+#listrow_char_mission:has(a[title="Die dunkle Macht"])::after { content: "Töte 3 NPCs mit mindestens A:20."; }
+#listrow_char_mission:has(a[title="Die einzigartige Bedrohung"])::after { content: "Töte ein Unique- oder Gruppen-NPC (z.b. Alte Mühle)."; }
+#listrow_char_mission:has(a[title="Die Fallenentschärfung"])::after { content: "Entschärfe eine Falle mit Fallenentschärfer (z.b. Belpharia oder HdA Stolperfalle)."; }
+#listrow_char_mission:has(a[title="Die Feuerstelle"])::after { content: "(Beeilung!) Nutze Fackel des HdA an Narow - Feuerstelle (113/106)."; }
+#listrow_char_mission:has(a[title="Die Finstereis-Höhle"])::after { content: "Durchquere Finstereishöhle von Ragnur (102/77) aus."; }
+#listrow_char_mission:has(a[title="Die Gefahr"])::after { content: "Töte 5 NPCs mit mindestens A:10 (z.b. Glypra, Spindelschreiter)."; }
+#listrow_char_mission:has(a[title="Die gezielte Verjagung"])::after { content: "Verjage Ziel-NPC."; }
+#listrow_char_mission:has(a[title="Die Handwerkshalle"])::after { content: "Nutze Absperrband in Laree - Handwerkshalle (53/77)."; }
+#listrow_char_mission:has(a[title="Die Kutschfahrt"])::after { content: "(Beeilung!) Fahre mit Kutsche des HdA zu Ziel und wieder zurück, töte dabei Briefbeschwerer-Dieb."; }
+#listrow_char_mission:has(a[title="Die Müllentsorgung"])::after { content: "Nutze Giftiger Müll in Kanobien - Wasserfall (75/99)."; }
+#listrow_char_mission:has(a[title="Die Order"])::after { content: "Bringe Versiegelter Brief zur Börse."; }
+#listrow_char_mission:has(a[title="Die Phasenwesen"])::after { content: "Finde eine Phasenkugel."; }
+#listrow_char_mission:has(a[title="Die resistente Bedrohung"])::after { content: "Töte ein (Super-)Resistenz-NPC."; }
+#listrow_char_mission:has(a[title="Die Schmerzfalle"])::after { content: "Nutze Schmerzfalle an Ziel-Ort."; }
+#listrow_char_mission:has(a[title="Die Seilbahn"])::after { content: "(Beeilung!) Fliege vom HdA zum Ziel-Ort (direkter Weg), nutze Seilrolle und zurück (Teleport NICHT OK)."; }
+#listrow_char_mission:has(a[title="Die Unkrautplage"])::after { content: "Nutze Pflanzengift an Ziel-Ort."; }
+#listrow_char_mission:has(a[title="Die vergessene Kiste"])::after { content: "Öffne Kiste des HdA bei Ziel-Ort."; }
+#listrow_char_mission:has(a[title="Die Welt regulieren"])::after { content: "(Beeilung!) Töte Ziel-NPC in Nähe."; }
+#listrow_char_mission:has(a[title="Die Wette"])::after { content: "Töte NPC in aufsteigender Stärke. Spindelschreiter werden ignoriert."; }
+#listrow_char_mission:has(a[title="Die Windwiesen"])::after { content: "Gehe nach Torihn - Die Windwiesen (111/94). Evtl. spreche mit HdA Mitarbeiter auf Insel."; }
+#listrow_char_mission:has(a[title="Diebesgut"])::after { content: "Nutze Auftragsdiebstahlzauber um Ziel-NPC zu beklauen. Nicht töten!"; }
+#listrow_char_mission:has(a[title="Doppelköpfige Bestie"])::after { content: "(Co-op) Kutschfahrt mit zweitem Spieler, besiege doppelköpfige Bestie, fahre Kutsche zurück."; }
+#listrow_char_mission:has(a[title="Effizienzsteigerung"])::after { content: "(Beeilung!) Nutze Zauberöl: roter Donner. Töte 20 NPC mit der Waffe."; }
+#listrow_char_mission:has(a[title="Einsatzbereitschaft zeigen"])::after { content: "Gehe zu Ziel und zurück zum HdA auf kürzestem Weg (Teleport OK)."; }
+#listrow_char_mission:has(a[title="Essenszeit"])::after { content: "Besorge Steak mit Augen (30LP für Bonus, Messingwok + Kuhkopf)."; }
+#listrow_char_mission:has(a[title="Falterchaos"])::after { content: "Fange temporalen Falter mit Falterfangnetz."; }
+#listrow_char_mission:has(a[title="Frische Luft"])::after { content: "Nutze Windbeutel des HdA auf Wald/Wind-Feld (z.b. Kanobien), nutze erneut an Ziel-Ort."; }
+#listrow_char_mission:has(a[title="Frostbrand"])::after { content: "Nutze Verbandskasten/Frostbrand auf Ziel-Person."; }
+#listrow_char_mission:has(a[title="Für die Sicherheit"])::after { content: "Verjage 10 NPCs."; }
+#listrow_char_mission:has(a[title="Haus aus Schnee"])::after { content: "Baue Haus auf Schnee-Feld (nicht Wilisien). Großes Haus für Bonus."; }
+#listrow_char_mission:has(a[title="Heilung benötigt"])::after { content: "Nutze Verbandskasten/Frostbrand auf Ziel-Person."; }
+#listrow_char_mission:has(a[title="Heilung der Schwachen"])::after { content: "(🕊️ Frieden!) Nutze Heilzauber der Geistlosen auf Ziel-NPC."; }
+#listrow_char_mission:has(a[title="In geheimer Mission"])::after { content: "Gehe nach Loranien - Turm der Clan-Energie (79/114), füttere Waschbär mit Tierfutter."; }
+#listrow_char_mission:has(a[title="Itolos-Leder"])::after { content: "Töte Stachelschildkröte (Bonus, Itolos) oder Todesmoor-Krokodil (Krato) bis Drop: Itolos-Leder."; }
+#listrow_char_mission:has(a[title="Jerodar-Überfall"])::after { content: "Töte Jerodar-Erdwühler in Diebeshöhle bis Drop: Plan der Jerodar."; }
+#listrow_char_mission:has(a[title="Konzentrationstest"])::after { content: "Töte, dann Verjage abwechselnd mindestens 10 NPCs."; }
+#listrow_char_mission:has(a[title="Kurzfristige Aufklärung"])::after { content: "Gehe zu Ziel-Person, warte dort kurz."; }
+#listrow_char_mission:has(a[title="Lieferung ans Zentrallager"])::after { content: "Hole Kiste von Ziel-Shop. Bringe nach Hewien - Zentrallager der Händler (88/89)."; }
+#listrow_char_mission:has(a[title="Magische Energiefelder"])::after { content: "Suche mit Energiekompass nach Ziel-Ort."; }
+#listrow_char_mission:has(a[title="Mehr Erfahrung"])::after { content: "Erreiche Ziel-XP."; }
+#listrow_char_mission:has(a[title="Mehr Kampfpunkte"])::after { content: "Sammel 4 Kampfpunkte (Hewien - Kampfgebiet)."; }
+#listrow_char_mission:has(a[title="Mitarbeiter in Not"])::after { content: "(Co-op) Nutze Schneeschaufel mit zweitem Spieler in Ragnur (100/75)."; }
+#listrow_char_mission:has(a[title="Nichts zu tun"])::after { content: "Warte 5 Minuten."; }
+#listrow_char_mission:has(a[title="Portalstab-Panik"])::after { content: "(evtl. Beeilung!) Manchmal: Nutze Portalstab-Bohrer an Ziel-Ort, oder töte Portalstab-Anbeter."; }
+#listrow_char_mission:has(a[title="Probleme beim Tollo"])::after { content: "Töte Tolloschein-Fresser in Ferdolien - Tollo-Hütte (97/96)."; }
+#listrow_char_mission:has(a[title="Randale"])::after { content: "(🕊️ Frieden!) Nutze Beruhigungspille auf Randalierer in Grab von Reikan (98/109)."; }
+#listrow_char_mission:has(a[title="Ratten und Raffzähne"])::after { content: "Verjage 3 Ratten. Nicht töten! (z.b. Tal der Ruinen, Kuridan)."; }
+#listrow_char_mission:has(a[title="Reagenzglasmangel"])::after { content: "(Beeilung!) Nutze Kiste mit Reagenzgläsern in Laree - Zauberlabor (49/83)."; }
+#listrow_char_mission:has(a[title="Resistentes Schlachtvieh"])::after { content: "Töte bockigen Stier bei Ziel-Ort."; }
+#listrow_char_mission:has(a[title="Rosenzauber"])::after { content: "(Beeilung!) Ernte Rose von Ziel-Ort und bringe sie zurück."; }
+#listrow_char_mission:has(a[title="Salzsüchtig"])::after { content: "Besorge Salzkristall. Gehe nach Ziel-Ort in Kerdis, gib ihn an Staubschleifer."; }
+#listrow_char_mission:has(a[title="Schattenmoos"])::after { content: "Nutze schwarze Zauberkugel, töte in Schattenhöhle bis Drop: Schattenmoosextrakt (nicht rauslaufen)."; }
+#listrow_char_mission:has(a[title="Schaufelmaulwürfe"])::after { content: "Nutze Klopfstock, töte 5 Schaufelmaulwürfe (z.b. Das vergessene Tal GZK-Punkt)."; }
+#listrow_char_mission:has(a[title="Schneller Tod"])::after { content: "(Beeilung!) Töte Ziel-NPC in 4 Minuten."; }
+#listrow_char_mission:has(a[title="Spaziergang mit roter Mütze"])::after { content: "Laufe zu Ziel-Ort und zurück (direkter Weg, keine Dungeons, kein Flug, Teleport NICHT OK, Rückweg aber OK)."; }
+#listrow_char_mission:has(a[title="Tiefgekühlte Proben"])::after { content: "Nutze Kühlbox auf gefrorenen Insel (eisiger Teleporter: Glodo-Fisch, kleiner Energiesplitter)."; }
+#listrow_char_mission:has(a[title="Tod den Schatten"])::after { content: "Töte 5 Schatten der Dunkelheit in Ryn."; }
+#listrow_char_mission:has(a[title="Ungesunde Population"])::after { content: "Töte 10 NPCs."; }
+#listrow_char_mission:has(a[title="Verlorene Schatztruhe"])::after { content: "Töte Alter Zwerg in Konlir - Dorf. Bringe Truhe zurück."; }
+#listrow_char_mission:has(a[title="Vernichtung der Falter"])::after { content: "Töte 4 Falter in Lodradon."; }
+#listrow_char_mission:has(a[title="Verschneite Wege"])::after { content: "Nutze verbesserte Schneeschaufel in Wilisien - Schneedorf (111/83) bis fertig."; }
+#listrow_char_mission:has(a[title="Zurückzahlung der Schulden"])::after { content: "Finde schmierigen Geschäftemacher. Nicht töten!"; }
+#listrow_char_mission:has(a[title="Zuviele Hulnodar-Heiler"])::after { content: "Töte 3 Hulnodar-Heiler in Kolun - Burg von Hulnodar (61/83)."; }
+#listrow_char_mission:has(a[title="zuviele Farben"])::after { content: "Töte 3 Farbanomalien in Laree."; }
+#listrow_char_mission:has(a[title="Ölmangel"])::after { content: "Verkaufe ein Ölfass an Buran - Schmiede (85/90)."; }
+#listrow_char_mission:has(a[title="Blick in die Seele"])::after { content: "Töte NPC bis Drop: Seelenkapsel."; }
+#listrow_char_mission:has(a[title="Unstimmigkeiten am Portal"])::after { content: "Nutze Portal bei Ziel-Ort."; }
+#listrow_char_mission:has(a[title="Das Wesen Horikon"])::after { content: "Gehe nach Linya - Der Tempel von Linya (134/115)."; }
+#listrow_char_mission:has(a[title="Säge allein im Wald"])::after { content: "Finde Säge auf Wald-Feld (Feldtext)."; }
+#listrow_char_mission:has(a[title="Ungereimtheiten auf hoher See"])::after { content: "Fahre an Ankerstelle mit Schiff nach Salthos, oder an Salthos - Hafen (103/136)."; }
+#listrow_char_mission:has(a[title="Baumbewässerung"])::after { content: "Nutze verzaubertes Wasser an Ziel-Ort bei Loranien - Baumzucht."; }
+#listrow_char_mission:has(a[title="Der Steinturm"])::after { content: "(Extreme Beeilung!) Nutze Warnschild des HdA an Ruinendorf - Steinturm (91/77)."; }
+#listrow_char_mission:has(a[title="Die junge Zauberin"])::after { content: "Töte 3 Ziel-NPCs für Zauberfunken, dann Laree - Flüsterwald (55/86)."; }
+#listrow_char_mission:has(a[title="Die Suche nach Geron Ther"])::after { content: "Nutze verbesserte Schneeschaufel bei Wilisien - Ewiger Schnee (108/87). Evtl. noch mehr Ziele zum Graben."; }
+#listrow_char_mission:has(a[title="Der Historiker"])::after { content: "Gehe nach Elrya - Wallende Fluten (71/136, Portalmaschine)."; }
+#listrow_char_mission:has(a[title="Zuviele Farben"])::after { content: "Töte 3 Farbanomalien in Laree - Stadt."; }
+#listrow_char_mission:has(a[title="Der agrikulturelle Missstand"])::after { content: "Nutze Düngermittel an Torihn - Getreidefelder (117/94)."; }
+#listrow_char_mission:has(a[title="Der Müllpanda"])::after { content: "Verjage Müllpanda bei Loranien - Turm der Clan-Energie (79/114), eventuell mehrfach. Nicht töten!"; }
+#listrow_char_mission:has(a[title="Der Falschgold-Zauberer"])::after { content: "Gebe Beutel mit Falschgold dem Zauberer bei Tal der Ruinen - Das Haus am Rande der Ruinen (89/97)."; }
+#listrow_char_mission:has(a[title="Guter Ton"])::after { content: "Hole großen Tonstein vom Ziel-Ort im Steinrutsch. Nutze ihn auf Wasser-Feld (z.B. Mentoran - Oase)."; }
+#listrow_char_mission:has(a[title="Der Giftgeist von Narubia"])::after { content: "(Co-op, Beeilung!) Suche Erdwesen im Keller von Narubia - Dunkles Haus (507/55, Hebel ziehen lassen). Wenn nicht da, zurück zum HdA."; }
+#listrow_char_mission:has(a[title="Portalstabpanik"])::after { content: "(evtl. Beeilung!) Manchmal: Nutze Portalstab-Bohrer an Ziel-Ort, oder töte Portalstab-Anbeter."; }
+#listrow_char_mission:has(a[title="Das Schnupperangebot"])::after { content: "Hole Poster des HdA von Torihn - Baru-Mühle (110/93). Nutze es an Wald des einsamen Baumes - Alte Eiche (94/100)."; }
+
+/* Multi-Part Jobs */
+#listrow_char_mission:has(a[title="Der Juwelenring"])::after { content: "(1/3) Töte Ziel-NPC, bringe dreckigen Glitzerklumpen zurück."; }
+#listrow_char_mission:has(a[title="Der Juwelenring Teil 2"])::after { content: "(2/3) Gehe zu Konlir - Großer See (99/100), trinke aus See bis Juwelenring."; }
+#listrow_char_mission:has(a[title="Der Juwelenring Teil 3"])::after { content: "(3/3) Bringe Ring nach Konlir - Dorf (98/102)."; }
+
+#listrow_char_mission:has(a[title="Futtermangel"])::after { content: "(1/2) Besorge Tierfutter (Taruner, MaHa)."; }
+#listrow_char_mission:has(a[title="Futtermangel Teil 2"])::after { content: "(2/2) Nutze Tierfuttersack an Tal der Ruinen - Futterstelle (90/98)."; }
+
+#listrow_char_mission:has(a[title="Die Hungersnot"])::after { content: "(1/2) Hole Mehlsack von Torhin - Baru-Mühle (110/93)."; }
+#listrow_char_mission:has(a[title="Die Hungersnot Teil 2"])::after { content: "(2/2) Bringe Brot nach Mentoran - Nomadendorf (101/116)."; }
+
+#listrow_char_mission:has(a[title="Der kranke Loranier"])::after { content: "(1/3) Hole Sumpfblume von Rovonia (65/79, 1-Feld Umkreis)."; }
+#listrow_char_mission:has(a[title="Der kranke Loranier Teil 2"])::after { content: "(2/3) Bring Sumpfblumenextrakt nach Loranien - Weißes Haus (84/112)."; }
+#listrow_char_mission:has(a[title="Der kranke Loranier Teil 3"])::after { content: "(3/3) Gehe nach Reikan - Friedhod der Nebel (98/109) (lege weiße Rose für Bonus ab)."; }
+
+#listrow_char_mission:has(a[title="Kampf gegen die Kälte"])::after { content: "(1/2) Nutze Schafschergerät an Ziel-Schaf, wasche Wolle an Konlir - Wasserfall des Nordens (101/99)."; }
+#listrow_char_mission:has(a[title="Kampf gegen die Kälte Teil 2"])::after { content: "(2/2) Bringe Wolldecke nach Latenia - Berghütte (96/84)."; }
+
+#listrow_char_mission:has(a[title="Das Attentat"])::after { content: "(1/2) Gehe nach Ziel-Ort in Dranar."; }
+#listrow_char_mission:has(a[title="Das Attentat Teil 2"])::after { content: "(2/2) Töte Kurnotan getarnt (z.b. schwacher Tarnzauber). Dranar - Stadt (58/99)."; }
+
+#listrow_char_mission:has(a[title="Die Bedrohung"])::after { content: "(1/2) Nutze Stahlkäfig auf Baby-Einflügler bei Rovonia - Steile Klippen (70/80)."; }
+#listrow_char_mission:has(a[title="Die Bedrohung Teil 2"])::after { content: "(2/2) Nutze Gift gegen einen Einflügler, dann töte ihn."; }
+
+#listrow_char_mission:has(a[title="Die verwesten Bürger"])::after { content: "(1/3) Hole Holz, finde rostigen Nagel in Buran, nutze Hammer des HdA in Buran - Westbereich (80/87)."; }
+#listrow_char_mission:has(a[title="Die verwesten Bürger Teil 2"])::after { content: "(2/3) Töte untoten Bürger in Buran bis Drop: Untoter Knochen."; }
+#listrow_char_mission:has(a[title="Die verwesten Bürger Teil 3"])::after { content: "(3/3) Bringe untoten Knochen nach Gobos - Gewebeforschung (80/99)."; }
+
+#listrow_char_mission:has(a[title="Das Gegengift"])::after { content: "(1/2) Nutze Spritze mit Gegengift an Ziel-Person."; }
+#listrow_char_mission:has(a[title="Das Gegengift Teil 2"])::after { content: "(2/2) Bringe Kiste mit Gegengift zu Kanobien - Waldhaus (71/101)."; }
+
+#listrow_char_mission:has(a[title="Der goldene Löffel"])::after { content: "(2/2) Nutze Wüstenschaufel in Mentoran bis goldener Löffel (z.b. Nomadendorf (101/116))."; }
+#listrow_char_mission:has(a[title="Der goldene Löffel Teil 2"])::after { content: "(2/2) Bringe goldenen Löffel zu Blatenien - Seltsames Gasthaus (86/109)."; }
+
+#listrow_char_mission:has(a[title="Neuartiges Tierfutter"])::after { content: "(1/4) Töte Kanalquallen in Kanalisation (Ebene 2) bis Drop: Quallenglibber."; }
+#listrow_char_mission:has(a[title="Neuartiges Tierfutter Teil 2"])::after { content: "(2/4) Besorge Gewürzbohne. Konlir - Haus der Haushaltswaren (96/102)."; }
+#listrow_char_mission:has(a[title="Neuartiges Tierfutter Teil 3"])::after { content: "(3/4) Nutze Neuartiges Tierfutter an NPCs bis fertig."; }
+#listrow_char_mission:has(a[title="Neuartiges Tierfutter Teil 4"])::after { content: "(4/4) Nutze Sack mit neuartigem Tierfutter an Tal der Ruinen - Futterstelle (90/98)."; }
+
+#listrow_char_mission:has(a[title="Das Schneemesser"])::after { content: "(1/2) Hole Schneemesser bei Wilisien (110/83) ab, repariere es."; }
+#listrow_char_mission:has(a[title="Das Schneemesser Teil 2"])::after { content: "(2/2) Töte 5 NPC mit Schneemesser als Waffe."; }
+
+#listrow_char_mission:has(a[title="Die Seuche"])::after { content: "(1/2) Gehe nach Konlir - Dorf (98/102, Kanalisationseingang)."; }
+#listrow_char_mission:has(a[title="Die Seuche Teil 2"])::after { content: "(1/2) Nutze Kanalisationsrechen in Kanalisation - Sammelbecken bis fertig."; }
+
+#listrow_char_mission:has(a[title="Der silberne Ohrring"])::after { content: "(1/3) Besorge Goldsieb, nutze in Nawor - Fluss bis Silberner Ohrring (1:3, Sieb in Mentoran - Nomadendorf)."; }
+#listrow_char_mission:has(a[title="Der silberne Ohrring Teil 2"])::after { content: "(2/3) Gehe nach Gobos - Rote Hütte (77/101)."; }
+#listrow_char_mission:has(a[title="Der silberne Ohrring Teil 3"])::after { content: "(3/3) Gehe zurück nach Gobos - Rote Hütte (77/101), füttere Schwein (Tal der Ruinen - Futterstelle (90/98))."; }
+
+#listrow_char_mission:has(a[title="Kühe melken"])::after { content: "(1/2) Nutze Melkmaschine an Ziel-Kuh."; }
+#listrow_char_mission:has(a[title="Kühe melken Teil 2"])::after { content: "(2/2) Gehe nach Krato - Hütte der Onlos (58/106)."; }
+
+#listrow_char_mission:has(a[title="Das Gift"])::after { content: "(1/3) Hole grüner Giftschleim von Ziel-Ort in Sutranien - Sumpf."; }
+#listrow_char_mission:has(a[title="Das Gift Teil 2"])::after { content: "(2/3) Besorge weiße Laubnelke (Ferdolien - Blumenpavillon (106/95))."; }
+#listrow_char_mission:has(a[title="Das Gift Teil 3"])::after { content: "(3/3) Nutze Griftspritze gegen Ziel-Person."; }
+
+#listrow_char_mission:has(a[title="Der Kugelknochen"])::after { content: "(1/2) Töte Onlo-Skelett bis Drop: Kugelknochen."; }
+#listrow_char_mission:has(a[title="Der Kugelknochen Teil 2"])::after { content: "(2/2) Gehe nach Sutranien - Juwelier (77/87)."; }
+
+#listrow_char_mission:has(a[title="Der Baum der Heilung"])::after { content: "(1/2) Hole verpackter Baum von Loranien - Baumzucht (77/116)."; }
+#listrow_char_mission:has(a[title="Der Baum der Heilung Teil 2"])::after { content: "(2/2) Nutze heilender Baum an Ziel-Ort. Nicht töten!"; }
+
+#listrow_char_mission:has(a[title="Schädlingsbekämpfung"])::after { content: "(1/2) Hole Flasche mit Koloa-Käfer Gift von Kuridan - Zwirnwaldhütte (122/96)."; }
+#listrow_char_mission:has(a[title="Schädlingsbekämpfung Teil 2"])::after { content: "(2/2) Nutze Insektenspray gegen Koloa-Käfer bei Anatubien - Plantage (töte mutierten Käfer für Bonus)."; }
+
+#listrow_char_mission:has(a[title="Zu Tode erschrecken"])::after { content: "(1/2) Bringe Gewebeproben bis fertig."; }
+#listrow_char_mission:has(a[title="Zu Tode erschrecken Teil 2"])::after { content: "(2/2) Nutze fürchterliche Maske gegen Ziel-NPC. Nicht töten!"; }
+
+#listrow_char_mission:has(a[title="Die unfreiwillige Blutspende"])::after { content: "(1/3) Lege Auffangschale an Ziel-Ort ab, dann töte NPC."; }
+#listrow_char_mission:has(a[title="Die unfreiwillige Blutspende Teil 2"])::after { content: "(2/3) Besorge Blaukornsonnenblume (Ferdolien - Blumenpavillon (106/95))."; }
+#listrow_char_mission:has(a[title="Die unfreiwillige Blutspende Teil 3"])::after { content: "(3/3) Gehe nach Plefir - Ort der Heilquellen (76/110)."; }
+
+#listrow_char_mission:has(a[title="Tote beleben"])::after { content: "(1/3) Besorge toten Gewebewurm."; }
+#listrow_char_mission:has(a[title="Tote beleben Teil 2"])::after { content: "(2/3) Gehe nach Tanien - Alte Strohhütte (55/113)."; }
+#listrow_char_mission:has(a[title="Tote beleben Teil 3"])::after { content: "(3/3) (🕊️ Frieden!) Nutze Zauber der Wiederbelebung an Ziel-Ort."; }
+
+#listrow_char_mission:has(a[title="Der Rohrbruch"])::after { content: "(1/2) Besorge Ingerium (Spitzhacke, Kampfgebiet)."; }
+#listrow_char_mission:has(a[title="Der Rohrbruch Teil 2"])::after { content: "(2/2) Nutze Ingeriumplatte bei Mentoran - Ölturm (103/115)."; }
+
+#listrow_char_mission:has(a[title="Der Wetterkontrollkristall"])::after { content: "(1/2) Töte Stein-Skelkos in Hewien (87/93). Hole 3 Tropfsteinkristalle aus Rotsteinhöhle."; }
+#listrow_char_mission:has(a[title="Der Wetterkontrollkristall Teil 2"])::after { content: "(2/2) Gehe nach Ferdolien - Wetterkontrollfestung (107/93)."; }
+
+#listrow_char_mission:has(a[title="Die Fischspeise"])::after { content: "(1/2) Nutze Angel des HdA auf Linya - Bucht (137/116) bis Schleimhautfisch (Kuridan - Bootssteg (118/106))."; }
+#listrow_char_mission:has(a[title="Die Fischspeise Teil 2"])::after { content: "(2/2) Gehe nach Anatubien - Herberge am Vulkan (88/105)."; }
+
+#listrow_char_mission:has(a[title="Die Zaubertruhe"])::after { content: "(1/2) Öffne die Zaubertruhe des HdA (Stufe 1-4)."; }
+#listrow_char_mission:has(a[title="Die Zaubertruhe Teil 2"])::after { content: "(2/2) Bringe 50 GM nach Ziel-Ort."; }
+
+#listrow_char_mission:has(a[title="Energie für Narubia"])::after { content: "(1/2) Nutze leere Energiesphäre an Energiewurm in Dorea."; }
+#listrow_char_mission:has(a[title="Energie für Narubia Teil 2"])::after { content: "(1/2) Gehe nach Narubia - Haus der Finsternis (501/54)."; }
+
+#listrow_char_mission:has(a[title="Der Dämonenhund"])::after { content: "(1/2) Hole verschlossener Hundekäfig von Delos (61/94)."; }
+#listrow_char_mission:has(a[title="Der Dämonenhund Teil 2"])::after { content: "(2/2) Nutze Hundekäfig an Ziel-Ort. Nicht töten!"; }
+
+#listrow_char_mission:has(a[title="Blaue Heilzauber"])::after { content: "(1/2) Besorge blauer Seelenstaub in Brondor."; }
+#listrow_char_mission:has(a[title="Blaue Heilzauber Teil 2"])::after { content: "(2/2) Gehe nach Buran - Shop (86/85)."; }
+
+#listrow_char_mission:has(a[title="Das Flammenwurmsekret"])::after { content: "(1/2) Töte Flammenwurm in Pensal bis Drop: Flammenwurmsekret."; }
+#listrow_char_mission:has(a[title="Das Flammenwurmsekret Teil 2"])::after { content: "(2/2) Gehe nach Urdanien - Nordhütte (75/86)."; }
+
+#listrow_char_mission:has(a[title="Die mysteriösen Pflanzensamen"])::after { content: "(1/2) Finde kleiner Beutel mit Pflanzensamen in Torihn - Kiras Gasthaus (111/96)."; }
+#listrow_char_mission:has(a[title="Die mysteriösen Pflanzensamen Teil 2"])::after { content: "(2/2) Nutze kleiner Beutel mit Pflanzensamen an Ziel-Ort."; }
+
+#listrow_char_mission:has(a[title="Die Grotte des Todes"])::after { content: "(1/2) Gehe nach Ziel-Ort (in der Nähe)."; }
+#listrow_char_mission:has(a[title="Die Grotte des Todes Teil 2"])::after { content: "(2/2) Gehe zum südlichsten Punkt der Grotte des Todes (-826/-901, Portalmaschine)."; }
+
+#listrow_char_mission:has(a[title="Die Drucknuss"])::after { content: "(1/2) Gehe nach Konlir - Wiesen von Konlir (98/103)."; }
+#listrow_char_mission:has(a[title="Die Drucknuss Teil 2"])::after { content: "(2/2) Besorge Drucknuss (z.b. an Ziel-Ort ausgraben)."; }
+
+#listrow_char_mission:has(a[title="Urlaub"])::after { content: "(1/2) Gehe nach Kuridan - Steg (118/106)."; }
+#listrow_char_mission:has(a[title="Urlaub Teil 2"])::after { content: "(2/2) Gehe wieder nach Kurdian - Steg (118/106)."; }
+
+#listrow_char_mission:has(a[title="Kleine Schrecken"])::after { content: "(1/2) Nutze Kristall der Miniaturisierung gegen ein NPC."; }
+#listrow_char_mission:has(a[title="Kleine Schrecken Teil 2"])::after { content: "(2/2) Nutze schreckliches NPC gegen Ziel-Person."; }
+
+#listrow_char_mission:has(a[title="Vernichtung der Beweise"])::after { content: "(1/2) Nutze Alte Akten des HdA an Ziel-Ort in Terasi - Fluss"; }
+#listrow_char_mission:has(a[title="Vernichtung der Beweise Teil 2"])::after { content: "(2/2) Nutze Stillezauber des HdA gegen Ziel-Person, oder setze Kopfgeld aus (Gobos - Kopfgeldjäger (76/98)).‎"; }
+
+#listrow_char_mission:has(a[title="Geistersiegel"])::after { content: "(1/2) (🕊️ Frieden!) Nutze Geistersiegel an Ziel-Kontrollturm (Position merken)."; }
+#listrow_char_mission:has(a[title="Geistersauger"])::after { content: "(2/2) Nutze Geistersauger an vorherigem Kontrollturm."; }
+
+#listrow_char_mission:has(a[title="Astforschung"])::after { content: "(1/2) Töte lebenden Ast (unterirdischer Lichtwald), oder lege Rotkellerschimmel (HdA) auf Feld für Bonus."; }
+#listrow_char_mission:has(a[title="Astforschung Teil 2"])::after { content: "(2/2) Nutze schwarze ZK und töte 3 bestimmte NPCs im Blutwald."; }
+
+#listrow_char_mission:has(a[title="Ablenkung mit Knalleffekt"])::after { content: "(1/2) Zerstöre Ziel-Ort mit Bombe des HdA."; }
+#listrow_char_mission:has(a[title="Ablenkung mit Knalleffekt Teil 2"])::after { content: "(2/2) Bestrafe Höhlenmensch in Schlucht der Sandsteine - Sandsteinhöhlen (-10001/-10004). Anbrüllen, dann Verjagen."; }
+
+#listrow_char_mission:has(a[title="Die Wachtelnachzucht"])::after { content: "(1/2) Gehe nach Kerdis - Knorriger Baum (90/115)."; }
+#listrow_char_mission:has(a[title="Die Wachtelnachzucht Teil 2"])::after { content: "(2/2) Nutze Nest voll Wachteleier in Pflefir bis fertig."; }
+
+#listrow_char_mission:has(a[title="Steginspektion"])::after { content: "(1/2) Manchmal: Gehe nach Laree - Handwerkshalle (53/77), oder gehe nach Alvor - Fischerdorf (83/130)."; }
+#listrow_char_mission:has(a[title="Steginspektion Teil 2"])::after { content: "(2/2) Nutze Kiste mit ausgewählten Ersatzteilen bei Alvor - Fischerdorf (83/130)."; }
+
+#listrow_char_mission:has(a[title="Die Wurzel der Oase"])::after { content: "(1/3) Nutze versiegelter Wasserwurzelbaum des HdA auf beliebigem Feld in Doma (Position merken, darf kein anderes NPC haben)."; }
+#listrow_char_mission:has(a[title="Die Wurzel der Oase Teil 2"])::after { content: "(2/3) Nutze Eimer des HdA bei Felsendorf - Jungbrunnen (84/97). Nutze nochmal bei Doma - Dornige Steine (99/126). Nutze erneut beim Wasserwurzelbaum."; }
+#listrow_char_mission:has(a[title="Die Wurzel der Oase Teil 3"])::after { content: "(3/3) Gehe erneut zum Wasserwurzelbaum und hole Quelltau."; }
+
+#listrow_char_mission:has(a[title="Wissenschaftliches Arbeiten"])::after { content: "(1/2) Nutze Messgerät des HdA an Brotandro-Virus in Avarin."; }
+#listrow_char_mission:has(a[title="Wissenschaftliches Arbeiten Teil 2"])::after { content: "(2/2) Besuche andere Spieler bis jemand angesteckt wurde."; }
+
+#listrow_char_mission:has(a[title="Der feine Gestank"])::after { content: "(1/2) Nutze Windbeutel des HdA in Tanien - Morscher Baum (60/111)."; }
+#listrow_char_mission:has(a[title="Der feine Gestank Teil 2"])::after { content: "(2/2) Gehe in den Keller von Alvor - Hütte (85/128) und übergib Parfum des HdA."; }
+
+#listrow_char_mission:has(a[title="Die Tischdecke"])::after { content: "Bringe Tischdecke nach Ziel-Ort."; }
+#listrow_char_mission:has(a[title="Die Tischdecke Teil 2"])::after { content: "Nutze rote Tischdecke an Delos - Hütte (65/90)."; }

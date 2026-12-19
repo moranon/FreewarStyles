@@ -1,0 +1,9 @@
+/* Compact Status Effects, including remaining-time display */
+@import url("https://zabuzard.github.io/FreewarStyles/modules/light/compact_status.css");
+
+/* Dark Mode fix */
+#listrow_status .healthok,
+#listrow_status .healthmed,
+#listrow_status .healthcritical {
+  background: #333;
+}

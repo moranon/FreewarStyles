@@ -1,0 +1,496 @@
+/* Shows Job-NPCs and other job-relevant locations (Auftragshalle) on the Map so they are easier to locate when doing the jobs */
+
+.framemapbg table td {
+  position: relative;
+}
+
+#mapx70y105 a:after,
+#mapx70y108 a:after,
+#mapx71y105 a:after,
+#mapx71y107 a:after,
+#mapx72y106 a:after,
+#mapx73y105 a:after,
+#mapx73y106 a:after,
+#mapx74y104 a:after {
+  content: "Onlo";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  -moz-border-radius-bottomleft: 6px;
+  -moz-border-radius-bottomright: 6px;
+  -webkit-border-bottom-left-radius: 6px;
+  -webkit-border-bottom-right-radius: 6px;
+}
+
+#mapx119y111 a:after,
+#mapx119y114 a:after,
+#mapx119y115 a:after,
+#mapx120y111 a:after,
+#mapx120y114 a:after,
+#mapx121y111 a:after,
+#mapx121y114 a:after,
+#mapx121y115 a:after {
+  content: "Blattalisk";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  -moz-border-radius-bottomleft: 6px;
+  -moz-border-radius-bottomright: 6px;
+  -webkit-border-bottom-left-radius: 6px;
+  -webkit-border-bottom-right-radius: 6px;
+}
+
+#mapx-185y-94 a:after,
+#mapx-193y-98 a:after,
+#mapx-196y-96 a:after,
+#mapx80y87 a:after,
+#mapx81y88 a:after,
+#mapx81y89 a:after,
+#mapx82y87 a:after,
+#mapx82y90 a:after,
+#mapx84y88 a:after {
+  content: "B\00fcrger";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  -moz-border-radius-bottomleft: 6px;
+  -moz-border-radius-bottomright: 6px;
+  -webkit-border-bottom-left-radius: 6px;
+  -webkit-border-bottom-right-radius: 6px;
+}
+
+#mapx50y84 a:after,
+#mapx51y82 a:after,
+#mapx51y85 a:after,
+#mapx55y88 a:after,
+#mapx57y88 a:after,
+#mapx58y88 a:after,
+#mapx58y91 a:after,
+#mapx59y84 a:after,
+#mapx59y88 a:after,
+#mapx59y92 a:after,
+#mapx59y93 a:after,
+#mapx60y87 a:after,
+#mapx60y88 a:after,
+#mapx60y92 a:after {
+  content: "Ektofron";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  -moz-border-radius-bottomleft: 6px;
+  -moz-border-radius-bottomright: 6px;
+  -webkit-border-bottom-left-radius: 6px;
+  -webkit-border-bottom-right-radius: 6px;
+}
+
+#mapx-508y-375 a:after,
+#mapx108y77 a:after,
+#mapx109y76 a:after,
+#mapx111y77 a:after,
+#mapx112y79 a:after,
+#mapx113y79 a:after,
+#mapx114y81 a:after,
+#mapx115y80 a:after,
+#mapx116y79 a:after,
+#mapx119y79 a:after {
+  content: "t-Falter";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+#mapx255y94 a:after,
+#mapx255y96 a:after,
+#mapx256y95 a:after,
+#mapx257y92 a:after,
+#mapx257y94 a:after,
+#mapx258y95 a:after,
+#mapx259y92 a:after {
+  content: "Kr\00f6te";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+#mapx254y96 a:after,
+#mapx258y93 a:after,
+#mapx259y95 a:after,
+#mapx261y93 a:after {
+  content: "e-Kr\00f6te";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+#mapx1004y1004:hover a:after,
+#mapx1004y1005:hover a:after,
+#mapx1005y1003:hover a:after,
+#mapx1005y1004:hover a:after,
+#mapx1005y1005:hover a:after,
+#mapx1005y1006:hover a:after,
+#mapx1006y1002:hover a:after,
+#mapx1006y1004:hover a:after,
+#mapx1007y1003:hover a:after,
+#mapx1007y1005:hover a:after,
+#mapx1008y1002:hover a:after,
+#mapx1008y1003:hover a:after,
+#mapx1008y1005:hover a:after,
+#mapx1009y1003:hover a:after,
+#mapx1009y1005:hover a:after,
+#mapx1011y1005:hover a:after {
+  content: "Wiesel";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  -moz-border-radius-bottomleft: 6px;
+  -moz-border-radius-bottomright: 6px;
+  -webkit-border-bottom-left-radius: 6px;
+  -webkit-border-bottom-right-radius: 6px;
+}
+
+#mapx188y131 a:after,
+#mapx189y132 a:after,
+#mapx191y133 a:after,
+#mapx192y136 a:after,
+#mapx193y131 a:after,
+#mapx193y135 a:after,
+#mapx194y132 a:after,
+#mapx195y129 a:after,
+#mapx196y128 a:after,
+#mapx197y128 a:after {
+  content: "Strativar";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  -moz-border-radius-bottomleft: 6px;
+  -moz-border-radius-bottomright: 6px;
+  -webkit-border-bottom-left-radius: 6px;
+  -webkit-border-bottom-right-radius: 6px;
+}
+
+#mapx-425y-298 a:after,
+#mapx-428y-296 a:after,
+#mapx-429y-298 a:after,
+#mapx102y121 a:after,
+#mapx103y125 a:after,
+#mapx103y126 a:after,
+#mapx103y127 a:after,
+#mapx103y128 a:after,
+#mapx104y126 a:after,
+#mapx105y125 a:after,
+#mapx105y127 a:after,
+#mapx106y124 a:after,
+#mapx106y127 a:after,
+#mapx106y128 a:after,
+#mapx107y127 a:after,
+#mapx119y89 a:after,
+#mapx121y87 a:after,
+#mapx122y87 a:after,
+#mapx126y86 a:after,
+#mapx51y80 a:after,
+#mapx51y90 a:after,
+#mapx53y103 a:after,
+#mapx53y85 a:after,
+#mapx53y98 a:after {
+  content: "Undaron";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  -moz-border-radius-bottomleft: 6px;
+  -moz-border-radius-bottomright: 6px;
+  -webkit-border-bottom-left-radius: 6px;
+  -webkit-border-bottom-right-radius: 6px;
+}
+
+#mapx111y132 a:after,
+#mapx113y131 a:after,
+#mapx115y131 a:after,
+#mapx115y134 a:after {
+  content: "Bro.-Virus";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  -moz-border-radius-bottomleft: 6px;
+  -moz-border-radius-bottomright: 6px;
+  -webkit-border-bottom-left-radius: 6px;
+  -webkit-border-bottom-right-radius: 6px;
+}
+
+#mapx-595y-448 a:after,
+#mapx-596y-449 a:after,
+#mapx-597y-448 a:after,
+#mapx-599y-448 a:after {
+  content: "leb. Ast";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  -moz-border-radius-bottomleft: 6px;
+  -moz-border-radius-bottomright: 6px;
+  -webkit-border-bottom-left-radius: 6px;
+  -webkit-border-bottom-right-radius: 6px;
+}
+
+#mapx93y95 a:after,
+#mapx91y96 a:after,
+#mapx93y97 a:after,
+#mapx94y98 a:after,
+#mapx115y98 a:after,
+#mapx114y99 a:after,
+#mapx115y100 a:after,
+#mapx114y103 a:after,
+#mapx113y104 a:after,
+#mapx115y104 a:after,
+#mapx116y105 a:after,
+#mapx115y106 a:after,
+#mapx114y107 a:after,
+#mapx116y107 a:after,
+#mapx118y107 a:after,
+#mapx115y108 a:after,
+#mapx116y108 a:after,
+#mapx117y108 a:after,
+#mapx118y108 a:after {
+  content: "Ratte";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  -moz-border-radius-bottomleft: 6px;
+  -moz-border-radius-bottomright: 6px;
+  -webkit-border-bottom-left-radius: 6px;
+  -webkit-border-bottom-right-radius: 6px;
+}
+
+#mapx105y127 a:after,
+#mapx74y94 a:after,
+#mapx501y57 a:after,
+#mapx83y81 a:after,
+#mapx72y103 a:after,
+#mapx70y89 a:after,
+#mapx110y115 a:after,
+#mapx87y104 a:after,
+#mapx185y140 a:after,
+#mapx86y107 a:after,
+#mapx113y106 a:after,
+#mapx102y77 a:after,
+#mapx53y77 a:after,
+#mapx75y99 a:after,
+#mapx111y94 a:after,
+#mapx79y114 a:after,
+#mapx88y89 a:after,
+#mapx100y75 a:after,
+#mapx97y96 a:after,
+#mapx98y109 a:after,
+#mapx49y83 a:after,
+#mapx111y83 a:after,
+#mapx61y83 a:after,
+#mapx85y90 a:after,
+#mapx134y115 a:after,
+#mapx103y136 a:after,
+#mapx91y77 a:after,
+#mapx55y86 a:after,
+#mapx108y87 a:after,
+#mapx71y136 a:after,
+#mapx99y100 a:after,
+#mapx98y102 a:after,
+#mapx90y98 a:after,
+#mapx110y93 a:after,
+#mapx101y116 a:after,
+#mapx65y79 a:after,
+#mapx84y112 a:after,
+#mapx101y99 a:after,
+#mapx96y84 a:after,
+#mapx58y99 a:after,
+#mapx70y80 a:after,
+#mapx80y87 a:after,
+#mapx80y99 a:after,
+#mapx71y101 a:after,
+#mapx86y109 a:after,
+#mapx96y102 a:after,
+#mapx110y83 a:after,
+#mapx77y101 a:after,
+#mapx58y106 a:after,
+#mapx106y95 a:after,
+#mapx77y87 a:after,
+#mapx77y116 a:after,
+#mapx122y96 a:after,
+#mapx76y110 a:after,
+#mapx55y113 a:after,
+#mapx103y115 a:after,
+#mapx87y93 a:after,
+#mapx107y93 a:after,
+#mapx118y106 a:after,
+#mapx88y105 a:after,
+#mapx501y54 a:after,
+#mapx61y94 a:after,
+#mapx86y85 a:after,
+#mapx75y86 a:after,
+#mapx111y96 a:after,
+#mapx-826y-901 a:after,
+#mapx98y103 a:after,
+#mapx76y98 a:after,
+#mapx90y115 a:after,
+#mapx83y130 a:after,
+#mapx84y97 a:after,
+#mapx117y94 a:after,
+#mapx89y97 a:after,
+#mapx507y55 a:after,
+#mapx94y100 a:after,
+#mapx60y111 a:after,
+#mapx85y128 a:after,
+#mapx137y116 a:after,
+#mapx-10001y-10004 a:after,
+#mapx99y126 a:after {
+  content: "HdA";
+  z-index: 2;
+  width: 50px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  line-height: 120%;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  color: #004cff;
+  background: #ccc;
+  border-bottom: 1px solid #bababa;
+  opacity: 0.7;
+  -moz-border-radius-bottomleft: 6px;
+  -moz-border-radius-bottomright: 6px;
+  -webkit-border-bottom-left-radius: 6px;
+  -webkit-border-bottom-right-radius: 6px;
+}

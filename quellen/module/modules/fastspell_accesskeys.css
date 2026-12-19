@@ -1,0 +1,28 @@
+/* Replaces the Fastspell set numbers with their access key letters */
+
+@media (min-device-width: 1500px) {
+  #fastspell #accessfastheim,
+  #fast_spell_set_1,
+  #fast_spell_set_2,
+  #fast_spell_set_3,
+  #fast_spell_set_4,
+  #fast_spell_set_5 {
+    font-size: 0;
+  }
+
+  #fastspell #accessfastheim::after,
+  #fast_spell_set_1::after,
+  #fast_spell_set_2::after,
+  #fast_spell_set_3::after,
+  #fast_spell_set_4::after,
+  #fast_spell_set_5::after {
+    font-size: 12px;
+  }
+
+  #fastspell #accessfastheim::after { content: "Heim [A]"; }
+  #fast_spell_set_1::after { content: "Q"; }
+  #fast_spell_set_2::after { content: "W"; }
+  #fast_spell_set_3::after { content: "E"; }
+  #fast_spell_set_4::after { content: "R"; }
+  #fast_spell_set_5::after { content: "T"; }
+}

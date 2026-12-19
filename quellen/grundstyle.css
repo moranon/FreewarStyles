@@ -1,0 +1,61 @@
+/* ===== Dunkler Grundstyle ===== */
+:root {
+  color-scheme: dark;
+  --bg: #121212;
+  --flaeche: #1b1b1b;
+  --feld: #242424;
+  --linie: #343434;
+  --text: #dcdcdc;
+  --text-leise: #a3a3a3;
+  --akzent: #7ab7ff;
+  --akzent-hell: #b5d7ff;
+  --rot: #ff7b7b;
+  --gruen: #7bd88f;
+  --gelb: #f0c674;
+}
+
+html, body {
+  background-color: var(--bg) !important;
+  background-image: none !important;
+  color: var(--text);
+  scrollbar-color: #4a4a4a var(--bg);
+}
+
+.framemainbg, .framemapbg, .frameitembg, .framebannerbg, .framechatbg,
+.body, .menubg, .outline {
+  background-color: var(--bg) !important;
+  background-image: none !important;
+}
+.divider { background-color: var(--linie) !important; }
+
+/* Kartenfelder (id="mapx..") behalten ihre Bilder */
+table[bgcolor], tr[bgcolor], td[bgcolor]:not([id^="mapx"]), th[bgcolor] {
+  background-color: var(--flaeche) !important;
+}
+td, th, p, li, div, span, b, label { border-color: var(--linie); }
+font[color="black"], font[color="#000000"],
+[style*="color: black"], [style*="color:black"], [style*="color: #000000"] {
+  color: var(--text) !important;
+}
+hr { border: 0; border-top: 1px solid var(--linie); }
+
+a, a:link, a:visited { color: var(--akzent); }
+a:hover, a:focus { color: var(--akzent-hell); }
+a:focus-visible { outline: 1px solid var(--akzent); }
+
+input, select, textarea, button {
+  background: var(--feld);
+  color: var(--text);
+  border: 1px solid #4a4a4a;
+  border-radius: 3px;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--akzent); outline: none; }
+input[type="submit"], input[type="button"], button { color: var(--akzent); cursor: pointer; }
+input[type="submit"]:hover, input[type="button"]:hover, button:hover { background: #303030; color: var(--akzent-hell); }
+option { background: var(--feld); color: var(--text); }
+
+.listrow, .listitemrow { background-color: transparent; color: var(--text); }
+.areadescription { color: var(--text); line-height: 1.45; }
+.healthok { color: var(--gruen); }
+.healthmed { color: var(--gelb); }
+.healthcritical { color: var(--rot); }
