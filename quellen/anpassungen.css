@@ -62,3 +62,9 @@ p.listitemrow:not(#filterrow) { padding-right: 68px; min-height: 16px; white-spa
 /* Profilbilder von fwtools.de: Erfolge (schwarze Schrift) und Graphen mit weissem Hintergrund abdunkeln */
 .framemainbg img[src*="fwtools.de"][src*="achieve"],
 .framemainbg img[src*="fwtools.de"][src*="bg=FFFFFF" i] { filter: invert(0.9) hue-rotate(180deg); }
+
+/* Chat: weltweite Ereignisnachrichten (Sternenregen, Wunderkugel, ...) vom lokalen Chat abheben */
+p.worldsay table, p.worldsay td, p.worldsay td font, p.worldsay td b { color: #5fd0c0 !important; }
+p.worldsay tr[bgcolor], p.worldsay td[bgcolor] { background-color: #16292a !important; }
+p.worldsay td { padding: 2px 8px; border-left: 3px solid #5fd0c0; font-size: 13px; line-height: 1.45; }
+p.worldsay td font { font-size: 13px; }

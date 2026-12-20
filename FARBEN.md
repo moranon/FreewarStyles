@@ -92,6 +92,7 @@ Der volle Name erscheint, wenn man mit der Maus darüberfährt.
 | Rot | Clan |
 | Orange | Gruppe |
 | Violett | Global |
+| Türkis mit Balken links | Weltweite Ereignisse, z. B. Sternenregen oder Wunderkugel |
 | Grün | Flüstern |
 | Gelb | Information |
 | Pink | Moderator |
