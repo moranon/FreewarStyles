@@ -57,16 +57,42 @@ for (feld, art), w in felder.items():
         raus.append(f'{feld} a::before {{ content: ""; height: 50px; background: {", ".join(x+" no-repeat" for x in w)}; }}\n')
     else:
         raus.append(f'{feld} a::after {{ content: "{" / ".join(x[1:-1] for x in w)}"; }}\n')
+SHOP, MARKT = '#5fd0c0', '#f0a860'
+
+def marktbild(text):
+    """Text als kleines SVG, weil ein ::after nur eine Schriftfarbe haben kann."""
+    breit = {'W': .99, 'M': .85, 'm': .97, ' ': .35, '.': .37, 'r': .43, 't': .4, 'l': .28, 'i': .28}
+    w = round(sum(breit.get(c, .636) for c in text) * 11)
+    svg = (f"<svg xmlns='http://www.w3.org/2000/svg' width='{w}' height='9'><text y='9' textLength='{w}' "
+           f"font-family='Verdana,Arial,sans-serif' font-size='11' fill='{MARKT}'>{text}</text></svg>")
+    return 'url("data:image/svg+xml,' + svg.replace('#', '%23').replace('<', '%3C').replace('>', '%3E') + '")'
+
 def preise():
-    """Spielerpreise und Hinweise neben Itemnamen. Laengere Namen stehen spaeter und gewinnen."""
-    z = ['\n/* ===== Preise (Welt 7) und Hinweise: Mordino Mordas, freewar.zocker.eu ===== */\n'
-         'td.areadescription b[onmouseover^="tt"]::after { font-size: 11px; font-weight: normal; color: #f0a860; }\n'
+    """Shop-Hoechstpreis, Markthallenpreis und Hinweis neben Itemnamen.
+    Laengere Namen stehen spaeter und gewinnen, Shop-Werte stehen hinter den reinen Marktpreisen."""
+    w7 = json.loads(lies(Q/'preise_w7.json'))
+    w1 = {e['name']: e['preis'] for e in json.loads(lies(Q/'markt_w1.json'))}
+    shop = json.loads(lies(Q/'shop_max.json'))
+    def sel(n, genau):
+        n = n.replace('\\', '\\\\').replace("'", "\\'")
+        return f"td.areadescription b[onmouseover^='tt(\"{n}" + ('"' if genau else '') + "']"
+    def markt(n):
+        if n in w1: return f'Markt W1 {w1[n]}'
+        t = [e for e in w7 if 'preis' in e and (n == e['name'] if e['genau'] else n.startswith(e['name']))]
+        return 'Markt W7 ' + max(t, key=lambda e: len(e['name']))['preis'].removesuffix(' gm') if t else None
+    z = ['\n/* ===== Shop max = hoechster Shop-Ankauf (+15 %). Markt W1/W7 = Markthalle Welt 1 bzw. Welt 7.\n'
+         '   Markt W7 und Hinweise: Mordino Mordas, freewar.zocker.eu ===== */\n'
+         f'td.areadescription b[onmouseover^="tt"]::after {{ font-size: 11px; font-weight: normal; color: {MARKT}; }}\n'
          'td.areadescription b[onmouseover^="tt"]::before { float: right; margin-left: 10px; font-size: 10px; font-weight: normal; line-height: 20px; color: #a3a3a3; }\n']
-    for e in json.loads(lies(Q/'preise_w7.json')):
-        n = e['name'].replace('\\', '\\\\').replace("'", "\\'")
-        s = f"td.areadescription b[onmouseover^='tt(\"{n}" + ('"' if e['genau'] else '') + "']"
-        if 'preis' in e: z.append(f'{s}::after {{ content: " {e["preis"]} (W7)"; }}\n')
+    for e in w7:
+        s = sel(e['name'], e['genau'])
+        if 'preis' in e: z.append(f'{s}::after {{ content: " Markt W7 {e["preis"].removesuffix(" gm")}"; }}\n')
         if 'hinweis' in e: z.append(f'{s}::before {{ content: "{e["hinweis"]}"; }}\n')
+    for n in w1: z.append(f'{sel(n, True)}::after {{ content: " {markt(n)}"; }}\n')
+    for e in sorted(shop, key=lambda e: len(e['name'])):
+        m, wert = markt(e['name']), f'{e["max"]:,}'.replace(',', '.')
+        bild = f' "  " {marktbild(m)}' if m else ''
+        z.append(f'{sel(e["name"], e["genau"])}::after {{ color: {SHOP}; content: " Shop max {wert}"{bild}; }}\n')
     return ''.join(z)
 raus.append(preise())
 raus.append('\n' + lies(Q/'anpassungen.css'))

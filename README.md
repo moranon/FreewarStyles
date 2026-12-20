@@ -29,3 +29,5 @@ Die Module stammen nicht von mir:
 - [pashorizer.github.io](https://pashorizer.github.io): `quellen/module/extern` sowie die PNG- und GIF-Symbole
 - [Style-Generator von freewar.zocker.eu](https://freewar.zocker.eu/style/style_gen/) (Mordino Mordas): Preise für Welt 7 und Item-Hinweise in `quellen/preise_w7.json`
 - Die Live-Bilder im Banner kommen von `freewar.zocker.eu`
+
+Eigene Daten: `quellen/shop_max.json` (höchster Shop-Ankauf, +15 %) und `quellen/markt_w1.json` (Markthalle Welt 1, mit Stand).
