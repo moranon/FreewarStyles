@@ -68,3 +68,7 @@ p.worldsay table, p.worldsay td, p.worldsay td font, p.worldsay td b { color: #5
 p.worldsay tr[bgcolor], p.worldsay td[bgcolor] { background-color: #16292a !important; }
 p.worldsay td { padding: 2px 8px; border-left: 3px solid #5fd0c0; font-size: 13px; line-height: 1.45; }
 p.worldsay td font { font-size: 13px; }
+
+/* Fortschrittsbalken (Quests): SVG mit schwarzer Schrift, Fuellung und Rahmen. Als Ganzes umfaerben,
+   damit die Schrift auf dem leeren Teil hell und auf dem gefuellten Teil dunkel ist */
+svg:has(text[mask^="url(#mask"]) { filter: invert(0.92) sepia(1) hue-rotate(175deg) saturate(1.8) brightness(0.8); }
