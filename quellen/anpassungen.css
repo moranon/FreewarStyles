@@ -72,3 +72,12 @@ p.worldsay td font { font-size: 13px; }
 /* Fortschrittsbalken (Quests): SVG mit schwarzer Schrift, Fuellung und Rahmen. Als Ganzes umfaerben,
    damit die Schrift auf dem leeren Teil hell und auf dem gefuellten Teil dunkel ist */
 svg:has(text[mask^="url(#mask"]) { filter: invert(0.92) sepia(1) hue-rotate(175deg) saturate(1.8) brightness(0.8); }
+
+/* Popup beim Darueberfahren ueber Items (tt/ttHide): dunkel und deckend.
+   Freewar blendet es ueber display/visibility aus, die Deckkraft ist also frei aenderbar */
+:has(#ttCaption), #ttCaption, #ttContent { opacity: 1 !important; }
+[id^="tt"]:has(#ttCaption), :not(html, body):has(> #ttCaption), :not(html, body):has(> #ttContent) {
+  background: #242424 !important; border-color: #5a5a5a !important; }
+[id^="tt"]:has(#ttCaption) { border: 1px solid #5a5a5a !important; box-shadow: 0 4px 14px rgba(0, 0, 0, .7); }
+#ttCaption { background: #303030 !important; color: #fff !important; font-weight: bold; border-color: var(--akzent) !important; text-shadow: none !important; }
+#ttContent { background: #242424 !important; color: var(--text) !important; text-shadow: none !important; }
