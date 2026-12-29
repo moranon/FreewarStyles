@@ -1,6 +1,6 @@
 # FreewarStyles: Farben und Symbole
 
-Stand: 20.12.2026
+Stand: 29.12.2026
 
 ## Karte
 
@@ -18,6 +18,7 @@ Stand: 20.12.2026
 | Raute orange | Ziel der Portalmaschine |
 | Raute pink | Ziel des Rings des Sandwindes (Taruner) |
 | Quadrat grün | Ziel für Onlos (Lianen) |
+| Kleines rotes Quadrat links | Hier erscheint von selbst kein NPC |
 | Rote Zahl oben im Feld | Angriffsstärke eines aggressiven NPCs |
 | Blauer Name, z. B. „Ratte“ | Auftrags-NPC kann hier erscheinen |
 | Blaues „HdA“ | Für Aufträge wichtiges Feld (Haus der Aufträge) |
@@ -35,12 +36,14 @@ Das X auf dem eigenen Feld und die weiß-roten Zahlen unten rechts im Feld komme
 | Name lila | Für persönliche Quests |
 | Name grau | Vermutlich unter der eingestellten Mindestmenge |
 | Name weiß | Steht auf keiner Liste |
-| Türkis „Shop max“ | Höchster Betrag, den ein NPC-Shop zahlt (Grundpreis +15 %) |
-| Orange „Markt W1“ | Markthallenpreis in Welt 1, selbst beobachtet von Oktober bis Dezember 2026 |
+| Türkis „Shop max“ | Höchster Betrag, den ein NPC-Shop zahlt (Grundpreis +15 %), meist nach dem Grundpreis im FreewarWiki |
+| Orange „Markt W1“ | Günstigste Angebote der Markthalle in Welt 1, gesammelt am 20. und 22.12.2026. „ca.“ heißt: Die Preise lagen weit auseinander |
 | Orange „Markt W7“ | Markthallenpreis aus Welt 7, nur ein grober Anhaltspunkt |
 | Grauer Text | Wofür das Item gut ist |
 
 Shop und Markthalle sind zwei verschiedene Preise. Im Zentrallager kostet ein Item etwa so viel, wie der Shop dem Verkäufer gezahlt hat, plus Aufschlag je nach Handelslizenz.
+
+Die Felder ohne NPC stammen aus dem Style von floppus (pashorizer.github.io), Stand Juni 2026.
 
 Die Listen sind Empfehlungen von Zabuza und Mordino Mordas. Im Zentrallager erscheinen sie nicht, weil das Spiel dort kein Erkennungsmerkmal mitliefert.
 

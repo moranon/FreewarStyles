@@ -35,6 +35,13 @@ def einbetten(t):
     return re.sub(r'url\("?https://(?:zabuzard\.github\.io/FreewarStyles/img|pashorizer\.github\.io/images)/([\w.]+)"?\)', lambda m: icon(m[1]), t)
 raus = ['@charset "UTF-8";\n/* Freewar Dunkel. Module: github.com/Zabuzard/FreewarStyles, pashorizer.github.io */\n', lies(Q/'grundstyle.css'), lies(Q/'layout.css')]
 felder = collections.defaultdict(list)
+def merke(t):
+    """Merkt sich alle Kartensymbole je Feld, damit sich mehrere nicht gegenseitig verdraengen."""
+    for sel, body in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(r'/\*.*?\*/', '', t, flags=re.S)):
+        c = re.search(r'content:\s*(url\([^)]*\)|"[^"]*")', body)
+        if c:
+            for k in re.findall(r'(#mapx-?\d+y-?\d+) a::?(before|after)', sel):
+                if c[1] not in felder[k]: felder[k].append(c[1])
 for p in AKTIV:
     t = einbetten(IMP.sub('', lies(p)))
     if p.name == 'highlight_shop_selling.css':
@@ -43,11 +50,12 @@ for p in AKTIV:
         assert anzahl == 4, anzahl
     assert t.count('{') == t.count('}'), p
     raus.append(f'\n/* ===== Modul: {p.relative_to(M)} ===== */\n{t}')
-    for sel, body in re.findall(r'([^{}]+)\{([^{}]*)\}', re.sub(r'/\*.*?\*/', '', t, flags=re.S)):
-        c = re.search(r'content:\s*(url\([^)]*\)|"[^"]*")', body)
-        if c:
-            for k in re.findall(r'(#mapx-?\d+y-?\d+) a::?(before|after)', sel):
-                if c[1] not in felder[k]: felder[k].append(c[1])
+    merke(t)
+# Felder ohne NPC-Spawn als rotes Quadrat links
+ohne = [z for z in lies(Q/'felder_ohne_npc.txt').split() if z.startswith('#mapx')]
+t = (',\n'.join(f'{k} a:before' for k in ohne) + f' {{\n  content: {icon("ohne_npc.svg")};\n  z-index: 1; width: 50px; position: absolute; margin-left: 0; background: 0;\n}}\n')
+raus.append(f'\n/* ===== Felder ohne NPC-Spawn, Quelle: pashorizer.github.io ===== */\n{t}')
+merke(t)
 raus.append('\n/* ===== Felder mit mehreren Markierungen zusammengelegt ===== */\n')
 n = 0
 for (feld, art), w in felder.items():
@@ -88,11 +96,25 @@ def preise():
         s = sel(e['name'], e['genau'])
         if 'preis' in e: z.append(f'{s}::after {{ content: " Markt W7 {e["preis"].removesuffix(" gm")}"; }}\n')
         if 'hinweis' in e: z.append(f'{s}::before {{ content: "{e["hinweis"]}"; }}\n')
-    for n in w1: z.append(f'{sel(n, True)}::after {{ content: " {markt(n)}"; }}\n')
-    for e in sorted(shop, key=lambda e: len(e['name'])):
-        m, wert = markt(e['name']), f'{e["max"]:,}'.replace(',', '.')
+    # Waffen heissen im Popup "Name (V: 7)", deshalb zusaetzlich mit offener Klammer
+    regeln = {n: (None, None) for n in w1}
+    for e in json.loads(lies(Q/'shop_wiki.json')): regeln[e['name']] = (e.get('ende'), e['max'])
+    for e in shop: regeln[e['name']] = (None if e['genau'] else '', e['max'])
+    # Einzelne Items einer Gruppe (Duft, Salz, Zeichnung ...) behalten ihren Marktpreis und bekommen den Shop-Preis der Gruppe
+    gruppen = [(n, ende, wert) for n, (ende, wert) in regeln.items() if ende is not None]
+    for n in list(w1) + [e['name'] for e in w7 if 'preis' in e and e['genau']]:
+        g = next((w for a, ende, w in gruppen if n.startswith(a) and n.endswith(ende) and n != a), None)
+        if g and regeln.get(n, (None, None))[1] is None: regeln[n] = (None, g)
+    for n in sorted(regeln, key=len):
+        ende, wert = regeln[n]
+        if ende is None: s = f'{sel(n, True)}::after,{sel(n + " (", False)}::after'
+        elif ende: s = f"{sel(n, False)}:where([onmouseover*='{ende}\"'])::after"
+        else: s = f'{sel(n, False)}::after'
+        m = markt(n)
+        if wert is None: z.append(f'{s} {{ content: " {m}"; }}\n'); continue
+        wert = f'{wert:,}'.replace(',', '.')
         bild = f' "  " {marktbild(m)}' if m else ''
-        z.append(f'{sel(e["name"], e["genau"])}::after {{ color: {SHOP}; content: " Shop max {wert}"{bild}; }}\n')
+        z.append(f'{s} {{ color: {SHOP}; content: " Shop max {wert}"{bild}; }}\n')
     return ''.join(z)
 raus.append(preise())
 raus.append('\n' + lies(Q/'anpassungen.css'))
