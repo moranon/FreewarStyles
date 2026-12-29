@@ -8456,6 +8456,13 @@ svg:has(text[mask^="url(#mask"]) { filter: invert(0.92) sepia(1) hue-rotate(175d
 #ttCaption { background: #303030 !important; color: #fff !important; font-weight: bold; border-color: var(--akzent) !important; text-shadow: none !important; }
 #ttContent { background: #242424 !important; color: var(--text) !important; text-shadow: none !important; }
 
+/* Chat: Inspiration und Synergie-Inspiration grau, nur Name und Wirkung hervorgehoben (Idee: pashorizer.github.io) */
+.chattextinspiration.chattextinspiration { color: #8c8c8c !important; font-style: normal; }
+.chattextinspiration > b, .synergieeffekt.synergieeffekt { color: #ffa066 !important; }
+.chattextinspiration .inspirationeffect, .inspirationeffect.inspirationeffect { color: var(--text) !important; }
+.chattextinspiration[data-inspiration]::before { content: attr(data-inspiration) ": "; color: #6fd3e8; }
+.chattextsynergieinspiration.chattextsynergieinspiration { font-style: italic !important; }
+
 /* ===== Inaktiv, zum Aktivieren Kommentarzeichen entfernen: banner_stocks.css =====
 .framebannerbg table::after {
   content: "";

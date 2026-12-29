@@ -99,6 +99,7 @@ Der volle Name erscheint, wenn man mit der Maus darüberfährt.
 | Grün | Flüstern |
 | Gelb | Information |
 | Pink | Moderator |
+| Grau mit Orange | Inspiration und Synergie-Inspiration, Wichtiges hervorgehoben |
 
 ## Sonstiges
 
